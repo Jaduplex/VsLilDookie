@@ -1,0 +1,19 @@
+{
+	"songs": [
+		["Tutorial", "dad", [87, 171, 207]],
+		["Vintage", "dad", [87, 171, 207]],
+		["Classic", "dad", [87, 171, 207]]
+	],
+	"weekCharacters": [
+		"dad",
+		"bf",
+		"gf"
+	],
+	"weekBackground": "stage",
+	"storyName": "LilDookie's Classic Shenanigans!",
+	"weekBefore": "weekDookie",
+	"weekName": "Week Dookie",
+	"startUnlocked": true,
+	"hideStoryMode": false,
+	"hideFreeplay": false
+}

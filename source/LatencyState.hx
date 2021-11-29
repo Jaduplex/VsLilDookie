@@ -14,7 +14,14 @@ class LatencyState extends FlxState
 
 	override function create()
 	{
+		Conductor.changeBPM(120);
+
 		FlxG.sound.playMusic(Paths.sound('soundTest'));
+
+		var bg:FlxSprite = new FlxSprite().loadGraphic(Paths.image('menuDesat'));
+		bg.scrollFactor.set();
+		bg.color = 0xFF353535;
+		add(bg);
 
 		noteGrp = new FlxTypedGroup<Note>();
 		add(noteGrp);
@@ -32,17 +39,11 @@ class LatencyState extends FlxState
 		strumLine = new FlxSprite(FlxG.width / 2, 100).makeGraphic(FlxG.width, 5);
 		add(strumLine);
 
-		Conductor.changeBPM(120);
-
 		super.create();
 	}
 
 	override function update(elapsed:Float)
 	{
-		offsetText.text = "Offset: " + Conductor.offset + "ms";
-
-		Conductor.songPosition = FlxG.sound.music.time - Conductor.offset;
-
 		var multiply:Float = 1;
 
 		if (FlxG.keys.pressed.SHIFT)
@@ -52,6 +53,10 @@ class LatencyState extends FlxState
 			Conductor.offset += 1 * multiply;
 		if (FlxG.keys.justPressed.LEFT)
 			Conductor.offset -= 1 * multiply;
+
+		offsetText.text = "Offset: " + Conductor.offset + "ms";
+
+		Conductor.songPosition = FlxG.sound.music.time - Conductor.offset;
 
 		if (FlxG.keys.justPressed.SPACE)
 		{

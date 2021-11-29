@@ -27,9 +27,12 @@ class CreditsState extends MusicBeatState
 	private var iconArray:Array<AttachedSprite> = [];
 	private var creditsStuff:Array<Dynamic> = [];
 
+	public var peopleWithOtherBgThing:Array<String> = ['cynda', 'rapp', 'builder'];
+
 	var bg:FlxSprite;
 	var descText:FlxText;
 	var intendedColor:Int;
+	var intendedFlxColor:FlxColor;
 	var colorTween:FlxTween;
 
 	override function create()
@@ -64,12 +67,16 @@ class CreditsState extends MusicBeatState
 		
 		#end
 		var pisspoop = [ //Name - Icon name - Description - Link - BG Color
+			['Vs. LilDookie Team'],
+			['CyndaquilDAC', 'cynda', 'Programmer, Musician, and Charter', 'https://twitter.com/CyndaquilDAC',	'FFDD33'],
+			['Rapparep LOL', 'rapp', 'Artist, Concept, Discovering LilDookie in the first place', 'https://twitter.com/rappareplol',	'FFDD33'],
+			['TheBuilderXD', 'builder', 'Credits Icon Artist', 'https://twitter.com/TheBuilderXD',	'FFDD33'],
 			['Psych Engine Team'],
 			['Shadow Mario',		'shadowmario',		'Main Programmer of Psych Engine',					'https://twitter.com/Shadow_Mario_',	'FFDD33'],
 			['RiverOaken',			'riveroaken',		'Main Artist/Animator of Psych Engine',				'https://twitter.com/river_oaken',		'C30085'],
 			['bb-panzu',			'bb-panzu',			'Additional Programmer of Psych Engine',			'https://twitter.com/bbsub3',			'389A58'],
 			[''],
-			['Engine Contributors'],
+			['Psych Engine Contributors'],
 			['shubs',				'shubs',			'New Input System Programmer',						'https://twitter.com/yoshubs',			'4494E6'],
 			['SqirraRNG',			'gedehari',			'Chart Editor\'s Sound Waveform base',				'https://twitter.com/gedehari',			'FF9300'],
 			['PolybiusProxy',		'polybiusproxy',	'.MP4 Video Loader Extension',						'https://twitter.com/polybiusproxy',	'FFEAA6'],
@@ -168,7 +175,7 @@ class CreditsState extends MusicBeatState
 				curSelected = 0;
 		} while(unselectableCheck(curSelected));
 
-		var newColor:Int =  getCurrentBGColor();
+		var newColor =  getCurrentBGColor();
 		if(newColor != intendedColor) {
 			if(colorTween != null) {
 				colorTween.cancel();
@@ -200,10 +207,27 @@ class CreditsState extends MusicBeatState
 
 	function getCurrentBGColor() {
 		var bgColor:String = creditsStuff[curSelected][4];
+		var bgColorFlx:FlxColor = FlxColor.WHITE;
 		if(!bgColor.startsWith('0x')) {
 			bgColor = '0xFF' + bgColor;
 		}
-		return Std.parseInt(bgColor);
+		if(peopleWithOtherBgThing.contains(creditsStuff[curSelected][1]))
+		{
+			switch(creditsStuff[curSelected][1])
+			{
+				case 'cynda':
+					bgColorFlx = FlxColor.fromRGB(0, 255, 195);
+				case 'builder':
+					bgColorFlx = FlxColor.fromRGB(16, 227, 90);
+				case 'rapp':
+					bgColorFlx = FlxColor.fromRGB(237, 51, 38);
+			}
+			return bgColorFlx;
+		}
+		else
+		{
+			return Std.parseInt(bgColor);
+		}
 	}
 
 	private function unselectableCheck(num:Int):Bool {

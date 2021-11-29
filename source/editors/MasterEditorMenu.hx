@@ -23,7 +23,8 @@ class MasterEditorMenu extends MusicBeatState
 		'Dialogue Editor',
 		'Dialogue Portrait Editor',
 		'Character Editor',
-		'Chart Editor'
+		'Chart Editor',
+		'Latency Debugger'
 	];
 	private var grpTexts:FlxTypedGroup<Alphabet>;
 
@@ -89,6 +90,8 @@ class MasterEditorMenu extends MusicBeatState
 				case 'Chart Editor'://felt it would be cool maybe
 					Paths.setCurrentLevel('shared');
 					LoadingState.loadAndSwitchState(new ChartingState(), false);
+				case 'Latency Debugger':
+					MusicBeatState.switchState(new LatencyState());
 			}
 			FlxG.sound.music.volume = 0;
 			FreeplayState.destroyFreeplayVocals();

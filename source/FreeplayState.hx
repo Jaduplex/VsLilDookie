@@ -58,7 +58,7 @@ class FreeplayState extends MusicBeatState
 		DiscordClient.changePresence("In the Menus", null);
 		#end
 
-		for (i in 0...WeekData.weeksList.length) {
+		/*for (i in 0...WeekData.weeksList.length) {
 			var leWeek:WeekData = WeekData.weeksLoaded.get(WeekData.weeksList[i]);
 			var leSongs:Array<String> = [];
 			var leChars:Array<String> = [];
@@ -75,7 +75,11 @@ class FreeplayState extends MusicBeatState
 				}
 				addSong(song[0], i, song[1], FlxColor.fromRGB(colors[0], colors[1], colors[2]));
 			}
-		}
+		}*/
+
+		addSong('Tutorial', 0, 'dad', FlxColor.fromRGB(87, 171, 207));
+		addSong('Vintage', 0, 'dad', FlxColor.fromRGB(87, 171, 207));
+		addSong('Classic', 0, 'dad', FlxColor.fromRGB(87, 171, 207));
 		WeekData.setDirectoryFromWeek();
 
 		/*		//KIND OF BROKEN NOW AND ALSO PRETTY USELESS//

@@ -45,13 +45,13 @@ class WeekData {
 
 	public static function createWeekFile():WeekFile {
 		var weekFile:WeekFile = {
-			songs: [["Bopeebo", "dad", [146, 113, 253]], ["Fresh", "dad", [146, 113, 253]], ["Dad Battle", "dad", [146, 113, 253]]],
+			songs: [["Tutorial", "dad", [87, 171, 207]], ["Vintage", "dad", [87, 171, 207]], ["Classic", "dad", [87, 171, 207]]],
 			weekCharacters: ['dad', 'bf', 'gf'],
 			weekBackground: 'stage',
-			weekBefore: 'tutorial',
+			weekBefore: 'weekDookie',
 			storyName: 'Your New Week',
 			weekName: 'Custom Week',
-			freeplayColor: [146, 113, 253],
+			freeplayColor: [87, 171, 207],
 			startUnlocked: true,
 			hideStoryMode: false,
 			hideFreeplay: false
