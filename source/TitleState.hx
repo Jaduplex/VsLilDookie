@@ -479,7 +479,9 @@ class TitleState extends MusicBeatState
 				case 7:
 					createCoolText(['Vs. LilDookie by'], 15);
 				case 9:
-					addMoreText('CyndaquilDAC and Rapparep LOL', 15);
+					addMoreText('CyndaquilDAC', 15);
+					addMoreText('and', 15);
+					addMoreText('Rapparep LOL', 15);
 				// credTextShit.text += '\nNewgrounds';
 				case 11:
 					deleteCoolText();

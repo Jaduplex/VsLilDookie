@@ -77,9 +77,9 @@ class FreeplayState extends MusicBeatState
 			}
 		}*/
 
-		addSong('Tutorial', 0, 'dad', FlxColor.fromRGB(87, 171, 207));
-		addSong('Vintage', 0, 'dad', FlxColor.fromRGB(87, 171, 207));
-		addSong('Classic', 0, 'dad', FlxColor.fromRGB(87, 171, 207));
+		addSong('Tutorial', 0, 'ld', FlxColor.fromRGB(86, 111, 255));
+		addSong('Vintage', 0, 'ld', FlxColor.fromRGB(86, 111, 255));
+		addSong('Classic', 0, 'ld', FlxColor.fromRGB(86, 111, 255));
 		WeekData.setDirectoryFromWeek();
 
 		/*		//KIND OF BROKEN NOW AND ALSO PRETTY USELESS//
